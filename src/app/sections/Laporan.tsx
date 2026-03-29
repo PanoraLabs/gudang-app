@@ -34,36 +34,36 @@ const chartData: Record<string, { labels: string[]; vals: number[] }> = {
   },
 };
 
-const barColors = ["#4fc3e8", "#3db87a", "#e8a23a", "#9b72e8", "#e85050", "#4fc3e8", "#3db87a"];
+const barColors = ["#00D1FF", "#10B981", "#F59E0B", "#8B5CF6", "#EF4444", "#00D1FF", "#10B981"];
 
 const auditData = [
   {
     type: "purple" as const,
-    title: "pNFT #0049 Dimint",
+    title: "resi #0049 diterbitkan",
     timestamp: "14 Jul 2025 · 08:42:15 WIB",
     hash: "4xkL...pQr2",
   },
   {
-    type: "cyan" as const,
-    title: "Stok Jagung +12.4T",
+    type: "teal" as const,
+    title: "stok jagung +12.4T",
     timestamp: "14 Jul 2025 · 07:15:30 WIB",
     hash: "9mNz...xW4k",
   },
   {
     type: "amber" as const,
-    title: "Voucher #V-8823 Redeemed",
+    title: "voucher #V-8823 di-redeem",
     timestamp: "13 Jul 2025 · 14:32:08 WIB",
     hash: "2pKq...mR7j",
   },
   {
     type: "green" as const,
-    title: "Stok Cabai -1.8T (Sold)",
+    title: "stok cabai -1.8T (sold)",
     timestamp: "13 Jul 2025 · 09:20:44 WIB",
     hash: "7tRv...yC1s",
   },
   {
     type: "red" as const,
-    title: "Alert: Bawang Merah Kritis",
+    title: "alert: bawang merah kritis",
     timestamp: "13 Jul 2025 · 06:00:01 WIB",
     hash: "3sLm...hP9n",
   },
@@ -73,8 +73,8 @@ const summaryCards = [
   {
     icon: PackagePlus,
     value: "342.8T",
-    valueColor: "text-cyan",
-    label: "Total Masuk",
+    valueColor: "text-teal",
+    label: "total masuk",
     delta: "▲ 12.4% vs bulan lalu",
     deltaType: "up" as const,
   },
@@ -82,7 +82,7 @@ const summaryCards = [
     icon: PackageMinus,
     value: "198.2T",
     valueColor: "text-amber",
-    label: "Total Keluar",
+    label: "total keluar",
     delta: "▲ 8.1% vs bulan lalu",
     deltaType: "up" as const,
   },
@@ -90,7 +90,7 @@ const summaryCards = [
     icon: Hexagon,
     value: "18",
     valueColor: "text-purple",
-    label: "pNFT Diterbitkan",
+    label: "resi diterbitkan",
     delta: "▲ 6 vs bulan lalu",
     deltaType: "up" as const,
   },
@@ -98,7 +98,7 @@ const summaryCards = [
     icon: Ticket,
     value: "134",
     valueColor: "text-green",
-    label: "Voucher Terpakai",
+    label: "voucher terpakai",
     delta: "▼ 4 vs bulan lalu",
     deltaType: "down" as const,
   },
@@ -119,15 +119,15 @@ export default function Laporan() {
   return (
     <div className="pb-20">
       <SectionHeader
-        eyebrow="// Audit Trail On-Chain"
-        title="Laporan &"
-        highlight="Analitik"
-        actionLabel="Export"
+        eyebrow="audit trail tercatat"
+        title="laporan &"
+        highlight="analitik"
+        actionLabel="export"
         onAction={() => {}}
       />
 
       {/* Period Tabs */}
-      <div className="mx-5 mb-4 bg-surface2 border border-border rounded-xl p-1">
+      <div className="mx-5 mb-4 bg-surface border border-border rounded-xl p-1">
         <div className="flex">
           {periods.map((period) => (
             <motion.button
@@ -135,7 +135,7 @@ export default function Laporan() {
               onClick={() => setActivePeriod(period)}
               className={`flex-1 py-2 text-center text-[11px] font-semibold rounded-lg transition-colors ${
                 activePeriod === period
-                  ? "bg-cyan text-bg"
+                  ? "bg-flare text-white"
                   : "text-text-muted hover:text-text"
               }`}
               whileTap={{ scale: 0.97 }}
@@ -147,10 +147,10 @@ export default function Laporan() {
       </div>
 
       {/* Chart Card */}
-      <div className="mx-5 mb-4 bg-surface2 border border-border rounded-card p-4">
+      <div className="mx-5 mb-4 bg-surface border border-border rounded-xl p-4">
         <div className="flex justify-between items-end mb-4">
-          <div className="font-heading text-base font-bold">Volume Masuk (Ton)</div>
-          <div className="font-heading text-[22px] font-bold text-cyan">
+          <div className="font-heading text-base font-bold lowercase">volume masuk (ton)</div>
+          <div className="font-heading text-[22px] font-bold text-teal">
             342.8T
           </div>
         </div>
@@ -182,7 +182,7 @@ export default function Laporan() {
           return (
             <motion.div
               key={card.label}
-              className="bg-surface2 border border-border rounded-xl p-4"
+              className="bg-surface border border-border rounded-xl p-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
@@ -191,7 +191,7 @@ export default function Laporan() {
               <div className={`font-heading text-[22px] font-bold ${card.valueColor}`}>
                 {card.value}
               </div>
-              <div className="text-[11px] text-text-muted">{card.label}</div>
+              <div className="text-[11px] text-text-muted lowercase">{card.label}</div>
               <div
                 className={`text-[10px] mt-1 ${
                   card.deltaType === "up" ? "text-green" : "text-red"
@@ -205,14 +205,14 @@ export default function Laporan() {
       </div>
 
       {/* Audit Trail */}
-      <div className="mx-5 mb-4 bg-surface2 border border-border rounded-card overflow-hidden">
+      <div className="mx-5 mb-4 bg-surface border border-border rounded-xl overflow-hidden">
         <div className="px-4 py-3 border-b border-border flex justify-between items-center">
-          <div className="text-[13px] font-bold">Audit Trail On-Chain</div>
+          <div className="text-[13px] font-bold lowercase">riwayat transaksi</div>
           <motion.button
-            className="px-3 py-1.5 bg-cyan-dim border border-cyan/30 rounded-md text-[10px] font-bold text-cyan tap-active"
+            className="px-3 py-1.5 bg-teal-dim border border-teal/30 rounded-md text-[10px] font-bold text-teal tap-active"
             whileTap={{ scale: 0.95 }}
           >
-            Salin Hash
+            salin hash
           </motion.button>
         </div>
         {auditData.map((audit, index) => (
@@ -222,23 +222,23 @@ export default function Laporan() {
           className="px-4 py-3 text-center text-xs text-text-muted cursor-pointer tap-active border-t border-border"
           whileTap={{ scale: 0.99 }}
         >
-          Lihat semua transaksi on-chain →
+          lihat semua transaksi →
         </motion.div>
       </div>
 
-      {/* Solana Badge */}
-      <div className="mx-5 mb-5 p-3.5 bg-surface2 border border-border rounded-xl flex items-center gap-2.5">
-        <div className="w-2 h-2 rounded-full bg-solana-purple shadow-[0_0_8px_rgba(153,69,255,0.6)] flex-shrink-0" />
+      {/* Blockchain Badge */}
+      <div className="mx-5 mb-5 p-3.5 bg-surface border border-border rounded-xl flex items-center gap-2.5">
+        <div className="w-2 h-2 rounded-full bg-green shadow-[0_0_8px_rgba(16,185,129,0.6)] flex-shrink-0" />
         <div className="font-mono text-[10px] text-text-muted tracking-wide">
-          Semua data tersimpan immutable di
+          semua data tersimpan permanen
           <br />
-          <span className="text-solana-purple">Solana Blockchain · Slot 284,751,033</span>
+          <span className="text-green">tersinkronisasi · slot 284,751,033</span>
         </div>
         <motion.button
           className="ml-auto px-2.5 py-1.5 bg-purple-dim border border-purple/30 rounded-md text-[9px] font-bold text-purple whitespace-nowrap tap-active"
           whileTap={{ scale: 0.95 }}
         >
-          Explorer ↗
+          explorer ↗
         </motion.button>
       </div>
     </div>

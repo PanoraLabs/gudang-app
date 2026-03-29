@@ -16,11 +16,11 @@ interface BottomNavProps {
 }
 
 const navItems: { id: TabType; label: string; icon: typeof LayoutGrid }[] = [
-  { id: "dash", label: "Dashboard", icon: LayoutGrid },
-  { id: "stok", label: "Stok", icon: Layers },
-  { id: "pnft", label: "pNFT", icon: Hexagon },
-  { id: "anggota", label: "Anggota", icon: Users },
-  { id: "laporan", label: "Laporan", icon: BarChart3 },
+  { id: "dash", label: "beranda", icon: LayoutGrid },
+  { id: "stok", label: "stok", icon: Layers },
+  { id: "pnft", label: "resi", icon: Hexagon },
+  { id: "anggota", label: "anggota", icon: Users },
+  { id: "laporan", label: "laporan", icon: BarChart3 },
 ];
 
 export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
@@ -35,7 +35,7 @@ export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             key={item.id}
             onClick={() => onTabChange(item.id)}
             className={`flex-1 flex flex-col items-center gap-1 py-2 rounded-xl transition-colors ${
-              isActive ? "text-cyan" : "text-text-faint hover:text-text-muted"
+              isActive ? "text-flare" : "text-text-faint hover:text-text-muted"
             }`}
             whileTap={{ scale: 0.95 }}
           >
@@ -43,17 +43,17 @@ export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               <Icon
                 size={22}
                 strokeWidth={1.7}
-                className={isActive ? "drop-shadow-[0_0_6px_rgba(79,195,232,0.6)]" : ""}
+                className={isActive ? "drop-shadow-[0_0_6px_rgba(255,107,0,0.4)]" : ""}
               />
               {item.id === "pnft" && (
-                <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber rounded-full flex items-center justify-center text-[8px] font-bold text-bg border-2 border-bg">
+                <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-flare rounded-full flex items-center justify-center text-[8px] font-bold text-white border-2 border-white">
                   3
                 </div>
               )}
             </div>
             <span
-              className={`text-[10px] font-semibold tracking-wide ${
-                isActive ? "text-cyan" : ""
+              className={`text-[10px] font-semibold tracking-wide lowercase ${
+                isActive ? "text-flare" : ""
               }`}
             >
               {item.label}

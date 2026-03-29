@@ -4,32 +4,33 @@ import { motion } from "framer-motion";
 
 interface ProgressBarProps {
   percentage: number;
-  color?: "cyan" | "amber" | "green" | "red" | "purple";
+  color?: "teal" | "amber" | "green" | "red" | "purple" | "flare";
   height?: "sm" | "md";
   animated?: boolean;
 }
 
-const colorGradients: Record<string, string> = {
-  cyan: "from-[#2a7ab8] to-cyan",
-  amber: "from-[#b87820] to-amber",
-  green: "from-[#1f8a4a] to-green",
+const colorClasses: Record<string, string> = {
+  teal: "bg-teal",
+  amber: "bg-amber",
+  green: "bg-green",
   red: "bg-red",
-  purple: "from-[#6a40c0] to-purple",
+  purple: "bg-purple",
+  flare: "bg-flare",
 };
 
 export default function ProgressBar({
   percentage,
-  color = "cyan",
+  color = "teal",
   height = "md",
   animated = true,
 }: ProgressBarProps) {
   const heightClass = height === "sm" ? "h-1" : "h-2";
-  const gradient = colorGradients[color];
+  const colorClass = colorClasses[color];
 
   return (
-    <div className={`${heightClass} bg-surface3 rounded-full overflow-hidden`}>
+    <div className={`${heightClass} bg-surface2 rounded-full overflow-hidden`}>
       <motion.div
-        className={`h-full rounded-full ${color === "red" ? gradient : `bg-gradient-to-r ${gradient}`}`}
+        className={`h-full rounded-full ${colorClass}`}
         initial={{ width: 0 }}
         animate={{ width: `${percentage}%` }}
         transition={{

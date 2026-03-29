@@ -16,9 +16,9 @@ const badgeStyles: Record<BadgeType, { bg: string; color: string; border: string
     border: "border-green/30",
   },
   baru: {
-    bg: "bg-cyan-dim",
-    color: "text-cyan",
-    border: "border-cyan/30",
+    bg: "bg-teal-dim",
+    color: "text-teal",
+    border: "border-teal/30",
   },
   perhatian: {
     bg: "bg-amber-dim",

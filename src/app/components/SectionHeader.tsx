@@ -8,7 +8,7 @@ interface SectionHeaderProps {
   highlight?: string;
   actionLabel?: string;
   onAction?: () => void;
-  actionVariant?: "cyan" | "purple";
+  actionVariant?: "teal" | "flare" | "purple";
 }
 
 export default function SectionHeader({
@@ -17,10 +17,11 @@ export default function SectionHeader({
   highlight,
   actionLabel,
   onAction,
-  actionVariant = "cyan",
+  actionVariant = "teal",
 }: SectionHeaderProps) {
   const actionStyles = {
-    cyan: "border-border-active bg-cyan-dim text-cyan",
+    teal: "border-border-active bg-teal-dim text-teal",
+    flare: "border-flare/30 bg-flare-dim text-flare",
     purple: "border-purple/40 bg-purple-dim text-purple",
   };
 
@@ -30,9 +31,9 @@ export default function SectionHeader({
         <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-text-muted mb-1">
           {eyebrow}
         </div>
-        <div className="font-heading text-2xl font-bold leading-tight">
+        <div className="font-heading text-2xl font-bold leading-tight lowercase">
           {title}
-          {highlight && <em className="text-cyan not-italic"> {highlight}</em>}
+          {highlight && <span className="text-flare"> {highlight}</span>}
         </div>
       </div>
       {actionLabel && (

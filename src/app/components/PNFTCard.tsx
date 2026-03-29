@@ -20,9 +20,9 @@ interface PNFTCardProps {
 }
 
 const statusMap: Record<string, { text: string; type: "aktif" | "dijaminkan" | "pending" }> = {
-  aktif: { text: "Aktif", type: "aktif" },
-  dijaminkan: { text: "Dijaminkan", type: "dijaminkan" },
-  pending: { text: "Pending", type: "pending" },
+  aktif: { text: "aktif", type: "aktif" },
+  dijaminkan: { text: "dijaminkan", type: "dijaminkan" },
+  pending: { text: "pending", type: "pending" },
 };
 
 export default function PNFTCard({
@@ -55,9 +55,8 @@ export default function PNFTCard({
 
   return (
     <motion.div
-      className="bg-gradient-to-br from-surface2 to-[#0f1620] border border-border rounded-card overflow-hidden cursor-pointer tap-active"
+      className="bg-surface border border-border rounded-xl overflow-hidden cursor-pointer tap-active"
       whileTap={{ scale: 0.99 }}
-      whileHover={{ borderColor: "rgba(155, 114, 232, 0.4)" }}
     >
       {/* Top Section */}
       <div className="p-4 flex items-start gap-3.5">
@@ -66,11 +65,11 @@ export default function PNFTCard({
         </div>
         <div className="flex-1 min-w-0">
           <div className="font-mono text-[10px] tracking-widest text-purple mb-1">
-            # {id}
+            #{id}
           </div>
-          <div className="font-heading text-lg font-bold truncate">{name}</div>
+          <div className="font-heading text-lg font-bold truncate lowercase">{name}</div>
           <div className="text-[11px] text-text-muted">
-            Petani: {petani} · {slot}
+            petani: {petani} · {slot}
           </div>
         </div>
         <StatusBadge type={statusInfo.type}>{statusInfo.text}</StatusBadge>
@@ -80,13 +79,13 @@ export default function PNFTCard({
       <div className="px-4 pb-3.5 grid grid-cols-3 gap-3">
         <div>
           <div className="text-[9px] text-text-faint font-mono tracking-widest uppercase mb-0.5">
-            Volume
+            volume
           </div>
-          <div className="font-heading text-sm font-bold text-cyan">{volume}</div>
+          <div className="font-heading text-sm font-bold text-teal">{volume}</div>
         </div>
         <div>
           <div className="text-[9px] text-text-faint font-mono tracking-widest uppercase mb-0.5">
-            Nilai Agunan
+            nilai agunan
           </div>
           <div className="font-heading text-sm font-bold text-amber">
             {collateralValue}
@@ -94,7 +93,7 @@ export default function PNFTCard({
         </div>
         <div>
           <div className="text-[9px] text-text-faint font-mono tracking-widest uppercase mb-0.5">
-            Harga/kg
+            harga/kg
           </div>
           <div className="font-heading text-sm font-bold text-green">
             {pricePerKg}
@@ -109,7 +108,7 @@ export default function PNFTCard({
             <span>{loanInfo}</span>
           ) : (
             <span>
-              Tx: <span className="text-purple">{txHash}</span>
+              tx: <span className="text-purple">{txHash}</span>
             </span>
           )}
         </div>

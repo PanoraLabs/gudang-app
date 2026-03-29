@@ -8,7 +8,7 @@ import PNFTCard from "../components/PNFTCard";
 
 const pnftData = [
   {
-    id: "pNFT-KS-0049",
+    id: "KS-0049",
     emoji: "🌽",
     name: "Jagung Hibrida",
     petani: "Slamet Riyadi",
@@ -21,7 +21,7 @@ const pnftData = [
     actionLabel: "Detail",
   },
   {
-    id: "pNFT-KS-0048",
+    id: "KS-0048",
     emoji: "🌾",
     name: "Padi GKP",
     petani: "Wahyu Purnomo",
@@ -31,10 +31,10 @@ const pnftData = [
     collateralValue: "Rp 28.6jt",
     pricePerKg: "Rp 5.500",
     loanInfo: "Pinjaman: Rp 20jt aktif",
-    actionLabel: "DeFi Status",
+    actionLabel: "Status",
   },
   {
-    id: "pNFT-KS-0047",
+    id: "KS-0047",
     emoji: "🌶️",
     name: "Cabai Merah Keriting",
     petani: "Budi Santoso",
@@ -54,40 +54,37 @@ export default function PNFT() {
   return (
     <div className="pb-20">
       <SectionHeader
-        eyebrow="// 18 pNFT Aktif"
-        title="Warehouse"
-        highlight="Receipt"
-        actionLabel="+ Mint"
+        eyebrow="18 resi digital aktif"
+        title="resi"
+        highlight="gudang"
+        actionLabel="+ terbitkan"
         onAction={() => setShowMintForm(!showMintForm)}
-        actionVariant="purple"
+        actionVariant="flare"
       />
 
       {/* Mint Banner */}
       <motion.div
-        className="mx-5 mb-5 bg-gradient-to-br from-[#0d1a28] via-[#0a1520] to-[#080b10] border border-purple/35 rounded-card p-5 relative overflow-hidden"
+        className="mx-5 mb-5 bg-surface border border-border rounded-xl p-5 relative overflow-hidden"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        {/* Glow effect */}
-        <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[radial-gradient(circle,rgba(155,114,232,0.15),transparent_70%)] pointer-events-none" />
-
         <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-purple mb-2">
-          // Metaplex Core · Solana
+          sistem resi gudang digital
         </div>
-        <div className="font-heading text-xl font-bold mb-1">3 Stok Siap</div>
-        <div className="font-heading text-xl font-bold mb-3">Ditokenisasi</div>
+        <div className="font-heading text-xl font-bold mb-1 lowercase">3 stok siap</div>
+        <div className="font-heading text-xl font-bold mb-3 lowercase">diterbitkan</div>
         <div className="text-xs text-text-muted mb-5">
-          Jadikan aset fisik sebagai jaminan pinjaman DeFi
+          Jadikan aset fisik sebagai jaminan pinjaman
         </div>
 
         <div className="flex gap-5 mb-2">
           <div>
             <div className="font-heading text-[22px] font-bold text-purple">18</div>
-            <div className="text-[10px] text-text-muted">pNFT Aktif</div>
+            <div className="text-[10px] text-text-muted">resi aktif</div>
           </div>
           <div>
             <div className="font-heading text-[22px] font-bold text-amber">Rp 1.8M</div>
-            <div className="text-[10px] text-text-muted">Total Agunan</div>
+            <div className="text-[10px] text-text-muted">total agunan</div>
           </div>
         </div>
 
@@ -95,11 +92,11 @@ export default function PNFT() {
           className="absolute bottom-5 right-5 px-4 py-2 bg-purple-dim border border-purple/40 rounded-lg text-[11px] font-bold text-purple tap-active"
           whileTap={{ scale: 0.97 }}
         >
-          Lihat Stok Siap →
+          Lihat stok siap →
         </motion.button>
       </motion.div>
 
-      {/* Mint Form */}
+      {/* Mint Form - Terbitkan Resi */}
       <AnimatePresence>
         {showMintForm && (
           <motion.div
@@ -108,16 +105,16 @@ export default function PNFT() {
             exit={{ opacity: 0, height: 0 }}
             className="mx-5 mb-5 overflow-hidden"
           >
-            <div className="bg-surface2 border border-purple/25 rounded-card p-5">
-              <div className="font-heading text-base font-bold text-purple mb-4">
-                Mint pNFT Baru
+            <div className="bg-surface border border-border rounded-xl p-5">
+              <div className="font-heading text-base font-bold text-flare mb-4 lowercase">
+                terbitkan resi digital
               </div>
               <div className="space-y-3">
                 <div>
                   <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                    Pilih Stok Gudang
+                    pilih stok gudang
                   </label>
-                  <select className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-purple">
+                  <select className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare">
                     <option>Jagung — 148.4 ton (Slot A-1)</option>
                     <option>Padi — 92.6 ton (Slot B-1)</option>
                     <option>Cabai — 28.8 ton (Slot C-1)</option>
@@ -126,50 +123,50 @@ export default function PNFT() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                      Volume (ton)
+                      volume (ton)
                     </label>
                     <input
                       type="number"
                       placeholder="0.0"
-                      className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-purple"
+                      className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                     />
                   </div>
                   <div>
                     <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                      Harga/kg (Rp)
+                      harga/kg (Rp)
                     </label>
                     <input
                       type="number"
-                      placeholder="Pyth oracle"
-                      className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-purple"
+                      placeholder="Harga pasar"
+                      className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                     />
                   </div>
                 </div>
                 <div>
                   <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                    Pemilik / Petani
+                    pemilik / petani
                   </label>
                   <input
                     type="text"
                     placeholder="Nama petani anggota"
-                    className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-purple"
+                    className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                   />
                 </div>
                 <div>
                   <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                    Masa Berlaku
+                    masa berlaku
                   </label>
                   <input
                     type="text"
                     placeholder="DD / MM / YYYY"
-                    className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-purple"
+                    className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                   />
                 </div>
                 <motion.button
-                  className="w-full py-3 bg-gradient-to-r from-[#7040c8] to-purple text-white font-bold text-sm rounded-lg mt-2 tap-active"
+                  className="w-full py-3 bg-flare text-white font-bold text-sm rounded-lg mt-2 tap-active"
                   whileTap={{ scale: 0.97 }}
                 >
-                  Mint ke Blockchain →
+                  terbitkan resi →
                 </motion.button>
               </div>
             </div>

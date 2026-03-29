@@ -36,7 +36,7 @@ const stockData = [
     moistureStatus: "good" as const,
     value: "Rp 623jt",
     fillPercentage: 82,
-    fillColor: "cyan" as const,
+    fillColor: "teal" as const,
   },
   {
     emoji: "🌾",
@@ -86,30 +86,29 @@ export default function Stok() {
   return (
     <div className="pb-20">
       <SectionHeader
-        eyebrow="// 7 Komoditas"
-        title="Manajemen"
-        highlight="Stok"
-        actionLabel="+ Masuk"
+        eyebrow="7 komoditas tersimpan"
+        title="manajemen"
+        highlight="stok"
+        actionLabel="+ masuk"
         onAction={() => setShowForm(!showForm)}
       />
 
       {/* Scan Bar */}
       <motion.div
-        className="mx-5 mb-4 border border-dashed border-cyan/30 rounded-card p-4 flex items-center gap-3.5 cursor-pointer tap-active bg-cyan-dim"
+        className="mx-5 mb-4 border border-dashed border-teal/30 rounded-xl p-4 flex items-center gap-3.5 cursor-pointer tap-active bg-teal-dim"
         whileTap={{ scale: 0.99 }}
-        whileHover={{ backgroundColor: "rgba(79, 195, 232, 0.25)" }}
       >
-        <div className="w-11 h-11 border-2 border-cyan/50 rounded-xl flex items-center justify-center relative flex-shrink-0">
-          <Scan size={22} className="text-cyan" />
+        <div className="w-11 h-11 border-2 border-teal/50 rounded-xl flex items-center justify-center relative flex-shrink-0">
+          <Scan size={22} className="text-teal" />
           {/* Corner markers */}
-          <div className="absolute -top-0.5 -left-0.5 w-2 h-2 border-t-2 border-l-2 border-cyan" />
-          <div className="absolute -top-0.5 -right-0.5 w-2 h-2 border-t-2 border-r-2 border-cyan" />
-          <div className="absolute -bottom-0.5 -left-0.5 w-2 h-2 border-b-2 border-l-2 border-cyan" />
-          <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 border-b-2 border-r-2 border-cyan" />
+          <div className="absolute -top-0.5 -left-0.5 w-2 h-2 border-t-2 border-l-2 border-teal" />
+          <div className="absolute -top-0.5 -right-0.5 w-2 h-2 border-t-2 border-r-2 border-teal" />
+          <div className="absolute -bottom-0.5 -left-0.5 w-2 h-2 border-b-2 border-l-2 border-teal" />
+          <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 border-b-2 border-r-2 border-teal" />
         </div>
         <div>
-          <div className="text-[13px] font-bold text-cyan mb-0.5">Scan QR Komoditas</div>
-          <div className="text-[11px] text-text-muted">Input / output stok via kamera</div>
+          <div className="text-[13px] font-bold text-teal mb-0.5">scan qr komoditas</div>
+          <div className="text-[11px] text-text-muted">input / output stok via kamera</div>
         </div>
       </motion.div>
 
@@ -134,16 +133,16 @@ export default function Stok() {
             exit={{ opacity: 0, height: 0 }}
             className="mx-5 mb-5 overflow-hidden"
           >
-            <div className="bg-surface2 border border-border rounded-card p-4">
-              <div className="font-heading text-base font-bold text-cyan mb-4">
-                Input Stok Masuk
+            <div className="bg-surface border border-border rounded-xl p-4">
+              <div className="font-heading text-base font-bold text-flare mb-4 lowercase">
+                input barang masuk
               </div>
               <div className="space-y-3">
                 <div>
                   <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                    Komoditas
+                    komoditas
                   </label>
-                  <select className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-cyan">
+                  <select className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare">
                     <option>Jagung Hibrida</option>
                     <option>Padi GKP</option>
                     <option>Cabai Merah</option>
@@ -154,41 +153,41 @@ export default function Stok() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                      Volume (Ton)
+                      volume (ton)
                     </label>
                     <input
                       type="number"
                       placeholder="0.0"
-                      className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-cyan"
+                      className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                     />
                   </div>
                   <div>
                     <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                      Kadar Air (%)
+                      kadar air (%)
                     </label>
                     <input
                       type="number"
                       placeholder="14"
-                      className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-cyan"
+                      className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                     />
                   </div>
                 </div>
                 <div>
                   <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                    Petani / Sumber
+                    petani / sumber
                   </label>
                   <input
                     type="text"
                     placeholder="Nama petani atau koperasi"
-                    className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-cyan"
+                    className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                      Slot Gudang
+                      slot gudang
                     </label>
-                    <select className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-cyan appearance-none bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200L5%206L10%200%22%20stroke%3D%22%236a8aaa%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_12px_center]">
+                    <select className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare appearance-none bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200L5%206L10%200%22%20stroke%3D%22%236a8aaa%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_12px_center]">
                       <option>A-1</option>
                       <option>A-2</option>
                       <option>A-3</option>
@@ -198,20 +197,20 @@ export default function Stok() {
                   </div>
                   <div>
                     <label className="block font-mono text-[9px] tracking-[0.18em] uppercase text-text-muted mb-1">
-                      Tanggal Masuk
+                      tanggal masuk
                     </label>
                     <input
                       type="text"
                       placeholder="DD/MM/YY"
-                      className="w-full px-3 py-2.5 bg-surface3 border border-border rounded-lg text-text text-sm outline-none focus:border-cyan"
+                      className="w-full px-3 py-2.5 bg-surface2 border border-border rounded-lg text-text text-sm outline-none focus:border-flare"
                     />
                   </div>
                 </div>
                 <motion.button
-                  className="w-full py-3 bg-cyan text-bg font-bold text-sm rounded-lg mt-2 tap-active"
+                  className="w-full py-3 bg-flare text-white font-bold text-sm rounded-lg mt-2 tap-active"
                   whileTap={{ scale: 0.97 }}
                 >
-                  Catat ke Blockchain →
+                  simpan ke sistem →
                 </motion.button>
               </div>
             </div>

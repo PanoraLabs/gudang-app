@@ -10,13 +10,22 @@ interface MemberRowProps {
   info: string;
   harvest: string;
   kycStatus: "verified" | "pending" | "unverified";
-  gradient: string;
+  gradient: "teal" | "green" | "amber" | "purple" | "red" | "flare";
 }
 
 const statusConfig = {
   verified: { text: "KYC ✓", color: "text-green" },
   pending: { text: "Pending", color: "text-amber" },
   unverified: { text: "KYC ✗", color: "text-red" },
+};
+
+const gradientClasses: Record<string, string> = {
+  teal: "bg-teal",
+  green: "bg-green",
+  amber: "bg-amber",
+  purple: "bg-purple",
+  red: "bg-red",
+  flare: "bg-flare",
 };
 
 export default function MemberRow({
@@ -33,12 +42,12 @@ export default function MemberRow({
 
   return (
     <motion.div
-      className="bg-surface2 border border-border rounded-xl p-3.5 flex items-center gap-3 cursor-pointer tap-active"
-      whileTap={{ scale: 0.99, backgroundColor: "rgba(28, 36, 48, 1)" }}
+      className="bg-surface border border-border rounded-xl p-3.5 flex items-center gap-3 cursor-pointer tap-active"
+      whileTap={{ scale: 0.99 }}
     >
       {/* Avatar */}
       <div
-        className={`w-10 h-10 rounded-full flex items-center justify-center font-heading text-base font-bold text-white flex-shrink-0 ${gradient}`}
+        className={`w-10 h-10 rounded-full flex items-center justify-center font-heading text-base font-bold text-white flex-shrink-0 ${gradientClasses[gradient]}`}
       >
         {initial}
       </div>
@@ -53,7 +62,7 @@ export default function MemberRow({
 
       {/* Right Side */}
       <div className="text-right flex-shrink-0">
-        <div className="font-heading text-[15px] font-bold text-cyan">
+        <div className="font-heading text-[15px] font-bold text-teal">
           {harvest}
         </div>
         <div className={`text-[10px] mt-0.5 ${status.color}`}>{status.text}</div>

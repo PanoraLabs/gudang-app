@@ -35,19 +35,19 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       <div className="px-5 pt-4 pb-5">
         <div className="flex justify-between items-start">
           <div>
-            <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-cyan mb-1">
-              // Koperasi Unit Desa
+            <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-flare mb-1">
+              koperasi unit desa
             </div>
-            <div className="font-heading text-xl font-bold leading-tight">
-              KUD Sleman
+            <div className="font-heading text-xl font-bold leading-tight lowercase">
+              kud sleman
               <br />
-              Sejahtera
+              sejahtera
             </div>
             <div className="text-[11px] text-text-muted mt-0.5">
-              Kab. Sleman, DIY · Kapasitas 500 Ton
+              kab. sleman, diy · kapasitas 500 ton
             </div>
           </div>
-          <div className="w-11 h-11 rounded-xl gradient-cyan flex items-center justify-center font-heading text-lg font-bold text-white">
+          <div className="w-11 h-11 bg-flare flex items-center justify-center font-heading text-lg font-bold text-white">
             KS
           </div>
         </div>
@@ -55,13 +55,13 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
 
       {/* Alert Strip */}
       <motion.div
-        className="mx-5 mb-4 bg-amber-dim border border-amber/30 rounded-xl p-3 flex items-center gap-2.5 cursor-pointer tap-active"
+        className="mx-5 mb-4 bg-warning-dim border border-warning/30 rounded-xl p-3 flex items-center gap-2.5 cursor-pointer tap-active"
         whileTap={{ scale: 0.99 }}
       >
-        <AlertTriangle size={18} className="text-amber flex-shrink-0" />
+        <AlertTriangle size={18} className="text-warning flex-shrink-0" />
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-bold text-amber">2 Komoditas Hampir Habis</div>
-          <div className="text-[11px] text-text-muted">Stok Bawang Merah &lt; 5% kapasitas</div>
+          <div className="text-xs font-bold text-warning">2 komoditas hampir habis</div>
+          <div className="text-[11px] text-text-muted">stok bawang merah &lt; 5% kapasitas</div>
         </div>
         <div className="text-text-muted">›</div>
       </motion.div>
@@ -69,23 +69,23 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       {/* KPI Grid */}
       <div className="px-5 mb-4">
         <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-faint mb-2.5">
-          // Ringkasan Operasional
+          ringkasan operasional
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <KPICard
             icon={Package}
             value="342.8"
-            label="Ton Tersimpan"
+            label="ton tersimpan"
             subtext="▲ 12.4 ton minggu ini"
             subtextColor="green"
-            valueColor="cyan"
+            valueColor="teal"
             onClick={() => onNavigate("stok")}
           />
           <KPICard
             icon={Hexagon}
             value="18"
-            label="pNFT Aktif"
-            subtext="3 menunggu mint"
+            label="resi digital aktif"
+            subtext="3 menunggu terbit"
             subtextColor="amber"
             valueColor="purple"
             onClick={() => onNavigate("pnft")}
@@ -93,16 +93,16 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
           <KPICard
             icon={Users}
             value="142"
-            label="Anggota Aktif"
+            label="anggota aktif"
             subtext="▲ 8 bulan ini"
             subtextColor="green"
-            valueColor="amber"
+            valueColor="flare"
             onClick={() => onNavigate("anggota")}
           />
           <KPICard
             icon={Wallet}
             value="Rp 2.1M"
-            label="Nilai Stok"
+            label="nilai stok"
             subtext="▲ 8.3% bulan ini"
             subtextColor="green"
             valueColor="green"
@@ -113,22 +113,22 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
 
       {/* Utilization Card */}
       <motion.div
-        className="mx-5 mb-5 bg-surface2 border border-border rounded-card p-4 cursor-pointer tap-active"
+        className="mx-5 mb-5 bg-surface border border-border rounded-xl p-4 cursor-pointer tap-active"
         whileTap={{ scale: 0.99 }}
         onClick={() => onNavigate("stok")}
       >
         <div className="flex justify-between items-end mb-3">
           <div>
             <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-faint mb-0.5">
-              // Utilisasi Gudang
+              utilisasi gudang
             </div>
-            <div className="text-[13px] font-semibold">Kapasitas Terpakai</div>
+            <div className="text-[13px] font-semibold lowercase">kapasitas terpakai</div>
           </div>
-          <div className="font-heading text-[28px] font-bold text-cyan">68.6%</div>
+          <div className="font-heading text-[28px] font-bold text-flare">68.6%</div>
         </div>
-        <div className="h-2 bg-surface3 rounded-full overflow-hidden mb-3">
+        <div className="h-2 bg-surface2 rounded-full overflow-hidden mb-3">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[#2a7ab8] to-cyan"
+            className="h-full rounded-full bg-flare"
             initial={{ width: 0 }}
             animate={{ width: `${utilizationWidth}%` }}
             transition={{ duration: 1.2, ease: [0.17, 0.67, 0.83, 0.67] }}
@@ -137,15 +137,15 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
         <div className="grid grid-cols-3 gap-2">
           <div className="text-center">
             <div className="font-heading text-base font-bold text-text">342.8T</div>
-            <div className="text-[10px] text-text-muted mt-0.5">Terisi</div>
+            <div className="text-[10px] text-text-muted mt-0.5">terisi</div>
           </div>
           <div className="text-center">
-            <div className="font-heading text-base font-bold text-amber">157.2T</div>
-            <div className="text-[10px] text-text-muted mt-0.5">Kosong</div>
+            <div className="font-heading text-base font-bold text-warning">157.2T</div>
+            <div className="text-[10px] text-text-muted mt-0.5">kosong</div>
           </div>
           <div className="text-center">
             <div className="font-heading text-base font-bold text-text">500T</div>
-            <div className="text-[10px] text-text-muted mt-0.5">Total</div>
+            <div className="text-[10px] text-text-muted mt-0.5">total</div>
           </div>
         </div>
       </motion.div>
@@ -153,32 +153,32 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       {/* Recent Activity */}
       <div className="px-5">
         <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-faint mb-2.5">
-          // Aktivitas Terbaru
+          aktivitas terbaru
         </div>
         <div className="flex flex-col gap-2">
           <ActivityRow
             icon={Diamond}
             iconBg="purple"
-            title="pNFT #0049 Berhasil Dimint"
-            subtitle="Padi GKP · Slamet R. · 5.2 ton"
+            title="resi #0049 berhasil diterbitkan"
+            subtitle="padi gkp · slamet r. · 5.2 ton"
             value="Rp 28.6jt"
             valueColor="purple"
             time="14m lalu"
           />
           <ActivityRow
             icon={PackagePlus}
-            iconBg="cyan"
-            title="Stok Masuk · Jagung"
-            subtitle="Purnomo S. · Gudang A-3"
+            iconBg="teal"
+            title="stok masuk · jagung"
+            subtitle="purnomo s. · gudang a-3"
             value="+12.4 ton"
-            valueColor="cyan"
+            valueColor="teal"
             time="1j lalu"
           />
           <ActivityRow
             icon={Ticket}
             iconBg="amber"
-            title="Voucher Pupuk Di-redeem"
-            subtitle="Wahyu P. · Kios Mitra Tani Sleman"
+            title="voucher pupuk di-redeem"
+            subtitle="wahyu p. · kios mitra tani sleman"
             value="50 kg"
             valueColor="amber"
             time="2j lalu"
@@ -186,8 +186,8 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
           <ActivityRow
             icon={PackageMinus}
             iconBg="green"
-            title="Stok Keluar · Cabai"
-            subtitle="PT Agro Jaya Mandiri · Matched"
+            title="stok keluar · cabai"
+            subtitle="pt agro jaya mandiri · matched"
             value="-1.8 ton"
             valueColor="green"
             time="3j lalu"
@@ -195,8 +195,8 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
           <ActivityRow
             icon={AlertTriangle}
             iconBg="red"
-            title="Stok Menipis · Bawang Merah"
-            subtitle="Tersisa 4.2 ton dari 80 ton kapasitas"
+            title="stok menipis · bawang merah"
+            subtitle="tersisa 4.2 ton dari 80 ton kapasitas"
             value="5.3%"
             valueColor="red"
             time="5j lalu"

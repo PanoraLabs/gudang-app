@@ -6,32 +6,54 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Sora", sans-serif;
+  --font-sans: "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
-  --font-heading: "Crimson Pro", serif;
+  --font-heading: "Syne", sans-serif;
   
-  /* Gudang App Dark Theme - Tech/Cyan */
-  --color-bg: #080b0f;
-  --color-surface: #0e1318;
-  --color-surface2: #141a22;
-  --color-surface3: #1c2430;
-  --color-border: rgba(100, 180, 255, 0.1);
-  --color-border-active: rgba(100, 180, 255, 0.28);
-  --color-cyan: #4fc3e8;
-  --color-cyan-dim: rgba(79, 195, 232, 0.12);
-  --color-cyan-glow: rgba(79, 195, 232, 0.25);
-  --color-amber: #e8a23a;
-  --color-amber-dim: rgba(232, 162, 58, 0.12);
-  --color-green: #3db87a;
-  --color-green-dim: rgba(61, 184, 122, 0.12);
-  --color-red: #e85050;
-  --color-red-dim: rgba(232, 80, 80, 0.12);
-  --color-purple: #9b72e8;
-  --color-purple-dim: rgba(155, 114, 232, 0.12);
-  --color-text: #e8f0f8;
-  --color-text-muted: #6a8aaa;
-  --color-text-faint: rgba(232, 240, 248, 0.3);
-  --color-solana-purple: #9945ff;
+  /* PANORA Light Theme - Warehouse Operations */
+  /* PRIMARY BASE / CANVAS (90% Usage) - Pure Horizon */
+  --color-bg: #F9FAFB;
+  --color-surface: #ffffff;
+  --color-surface2: #F3F4F6;
+  --color-surface3: #E5E7EB;
+  --color-border: rgba(17, 24, 39, 0.08);
+  --color-border-active: rgba(255, 107, 0, 0.3);
+  
+  /* PRIMARY ACCENT - Solar Flare (Logo, critical alerts) */
+  --color-flare: #FF6B00;
+  --color-flare-dim: rgba(255, 107, 0, 0.08);
+  --color-flare-glow: rgba(255, 107, 0, 0.15);
+  
+  /* HIGHLIGHT - Electric Teal (Data viz, interactive) */
+  --color-teal: #00D1FF;
+  --color-teal-dim: rgba(0, 209, 255, 0.08);
+  
+  /* TEXT / ANCHOR - Deep Obsidian */
+  --color-text: #111827;
+  --color-text-muted: #6B7280;
+  --color-text-faint: rgba(17, 24, 39, 0.4);
+  
+  /* Status colors - operational clarity */
+  --color-success: #10B981;
+  --color-success-dim: rgba(16, 185, 129, 0.08);
+  --color-warning: #F59E0B;
+  --color-warning-dim: rgba(245, 158, 11, 0.08);
+  --color-error: #EF4444;
+  --color-error-dim: rgba(239, 68, 68, 0.08);
+  --color-info: #3B82F6;
+  --color-info-dim: rgba(59, 130, 246, 0.08);
+  
+  /* Legacy mappings for compatibility */
+  --color-cyan: #00D1FF;
+  --color-cyan-dim: rgba(0, 209, 255, 0.08);
+  --color-amber: #F59E0B;
+  --color-amber-dim: rgba(245, 158, 11, 0.08);
+  --color-green: #10B981;
+  --color-green-dim: rgba(16, 185, 129, 0.08);
+  --color-red: #EF4444;
+  --color-red-dim: rgba(239, 68, 68, 0.08);
+  --color-purple: #8B5CF6;
+  --color-purple-dim: rgba(139, 92, 246, 0.08);
   
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -55,23 +77,23 @@
 }
 
 :root {
-  --background: #080b0f;
-  --foreground: #e8f0f8;
-  --card: #141a22;
-  --card-foreground: #e8f0f8;
-  --primary: #4fc3e8;
-  --primary-foreground: #080b0f;
-  --secondary: #0e1318;
-  --secondary-foreground: #e8f0f8;
-  --muted: #1c2430;
-  --muted-foreground: #6a8aaa;
-  --accent: #1c2430;
-  --accent-foreground: #e8f0f8;
-  --destructive: #e85050;
-  --border: rgba(100, 180, 255, 0.1);
-  --input: rgba(100, 180, 255, 0.1);
-  --ring: #4fc3e8;
-  --radius: 0.875rem;
+  --background: #F9FAFB;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --primary: #FF6B00;
+  --primary-foreground: #ffffff;
+  --secondary: #F3F4F6;
+  --secondary-foreground: #111827;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --accent: #00D1FF;
+  --accent-foreground: #111827;
+  --destructive: #EF4444;
+  --border: rgba(17, 24, 39, 0.08);
+  --input: rgba(17, 24, 39, 0.08);
+  --ring: #FF6B00;
+  --radius: 0.5rem;
 }
 
 @layer base {
@@ -82,12 +104,12 @@
   
   html, body {
     height: 100%;
-    background: #080b0f;
+    background: #F9FAFB;
   }
   
   body {
     @apply bg-bg text-text antialiased;
-    font-family: "Sora", sans-serif;
+    font-family: "Inter", sans-serif;
   }
 }
 
@@ -97,17 +119,35 @@
 }
 
 .font-heading {
-  font-family: "Crimson Pro", serif;
+  font-family: "Syne", sans-serif;
 }
 
 .font-sans {
-  font-family: "Sora", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
-/* Custom Scrollbar - hidden for mobile feel */
+/* Subtle Square Grid Background - Graph Paper Style */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(17, 24, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+}
+
+/* Custom Scrollbar - minimal */
 ::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 24, 39, 0.15);
+  border-radius: 2px;
 }
 
 .hide-scrollbar {
@@ -188,7 +228,7 @@
   max-width: 430px;
   margin: 0 auto;
   min-height: 100vh;
-  background: #080b0f;
+  background: #F9FAFB;
   position: relative;
 }
 
@@ -197,23 +237,19 @@
   padding-bottom: max(20px, env(safe-area-inset-bottom));
 }
 
-/* Gradient backgrounds */
-.gradient-cyan {
-  background: linear-gradient(135deg, #2a7ab8, #4fc3e8);
+/* PANORA Widescreen Frames - thin borders, no rounded corners */
+.data-frame {
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 0;
 }
 
-.gradient-amber {
-  background: linear-gradient(135deg, #b87820, #e8a23a);
+/* Horizon Lines - thick horizontal dividers */
+.horizon-line {
+  height: 2px;
+  background: #FF6B00;
 }
 
-.gradient-green {
-  background: linear-gradient(135deg, #1f8a4a, #3db87a);
-}
-
-.gradient-purple {
-  background: linear-gradient(135deg, #6a40c0, #9b72e8);
-}
-
-.gradient-red {
-  background: linear-gradient(135deg, #a03030, #e85050);
+/* Micro-Grid pattern */
+.micro-grid {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23111827' fill-opacity='0.04' fill-rule='evenodd'%3E%3Cpath d='M0 38L38 0h2v2L2 40H0v-2zM0 0h2v2H0V0zm38 38h2v2h-2v-2z'/%3E%3C/g%3E%3C/svg%3E");
 }

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 interface AuditRowProps {
-  type: "purple" | "cyan" | "amber" | "green" | "red";
+  type: "purple" | "teal" | "amber" | "green" | "red";
   title: string;
   timestamp: string;
   hash: string;
@@ -11,7 +11,7 @@ interface AuditRowProps {
 
 const typeColors = {
   purple: "bg-purple",
-  cyan: "bg-cyan",
+  teal: "bg-teal",
   amber: "bg-amber",
   green: "bg-green",
   red: "bg-red",
@@ -27,7 +27,7 @@ export default function AuditRow({ type, title, timestamp, hash }: AuditRowProps
     >
       <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${typeColors[type]}`} />
       <div className="flex-1 min-w-0">
-        <div className="text-[11px] font-semibold truncate">{title}</div>
+        <div className="text-[11px] font-semibold truncate lowercase">{title}</div>
         <div className="text-[9px] text-text-muted font-mono tracking-wider mt-0.5">
           {timestamp}
         </div>

@@ -5,36 +5,42 @@ import { LucideIcon } from "lucide-react";
 
 interface ActivityRowProps {
   icon: LucideIcon;
-  iconBg: "cyan" | "amber" | "green" | "red" | "purple";
+  iconBg: "teal" | "amber" | "green" | "red" | "purple" | "flare" | "warning";
   title: string;
   subtitle: string;
   value: string;
-  valueColor: "cyan" | "amber" | "green" | "red" | "purple";
+  valueColor: "teal" | "amber" | "green" | "red" | "purple" | "flare" | "warning";
   time: string;
 }
 
 const bgColors = {
-  cyan: "bg-cyan-dim",
+  teal: "bg-teal-dim",
   amber: "bg-amber-dim",
   green: "bg-green-dim",
   red: "bg-red-dim",
   purple: "bg-purple-dim",
+  flare: "bg-flare-dim",
+  warning: "bg-warning-dim",
 };
 
 const iconColors = {
-  cyan: "text-cyan",
+  teal: "text-teal",
   amber: "text-amber",
   green: "text-green",
   red: "text-red",
   purple: "text-purple",
+  flare: "text-flare",
+  warning: "text-warning",
 };
 
 const valueColors = {
-  cyan: "text-cyan",
+  teal: "text-teal",
   amber: "text-amber",
   green: "text-green",
   red: "text-red",
   purple: "text-purple",
+  flare: "text-flare",
+  warning: "text-warning",
 };
 
 export default function ActivityRow({
@@ -48,8 +54,8 @@ export default function ActivityRow({
 }: ActivityRowProps) {
   return (
     <motion.div
-      className="bg-surface2 border border-border rounded-xl p-3 flex items-center gap-3 cursor-pointer tap-active"
-      whileTap={{ scale: 0.99, backgroundColor: "rgba(28, 36, 48, 1)" }}
+      className="bg-surface border border-border rounded-xl p-3 flex items-center gap-3 cursor-pointer tap-active"
+      whileTap={{ scale: 0.99 }}
     >
       {/* Icon */}
       <div
@@ -60,7 +66,7 @@ export default function ActivityRow({
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <div className="text-xs font-semibold truncate">{title}</div>
+        <div className="text-xs font-semibold truncate lowercase">{title}</div>
         <div className="text-[10px] text-text-muted truncate">{subtitle}</div>
       </div>
 

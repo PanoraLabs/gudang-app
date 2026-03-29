@@ -15,20 +15,28 @@ interface StockCardProps {
   moistureStatus: "good" | "warning" | "bad";
   value: string;
   fillPercentage: number;
-  fillColor?: "cyan" | "amber" | "green" | "red";
+  fillColor?: "teal" | "amber" | "green" | "red" | "flare";
 }
 
 const statusMap: Record<string, { text: string; type: "optimal" | "baru" | "perhatian" | "kritis" }> = {
-  optimal: { text: "Optimal", type: "optimal" },
-  baru: { text: "Baru Masuk", type: "baru" },
-  perhatian: { text: "Perhatian", type: "perhatian" },
-  kritis: { text: "Kritis", type: "kritis" },
+  optimal: { text: "optimal", type: "optimal" },
+  baru: { text: "baru masuk", type: "baru" },
+  perhatian: { text: "perhatian", type: "perhatian" },
+  kritis: { text: "kritis", type: "kritis" },
 };
 
 const moistureColorMap: Record<string, "green" | "amber" | "red"> = {
   good: "green",
   warning: "amber",
   bad: "red",
+};
+
+const colorClasses = {
+  teal: "text-teal",
+  amber: "text-amber",
+  green: "text-green",
+  red: "text-red",
+  flare: "text-flare",
 };
 
 export default function StockCard({
@@ -42,21 +50,20 @@ export default function StockCard({
   moistureStatus,
   value,
   fillPercentage,
-  fillColor = "cyan",
+  fillColor = "teal",
 }: StockCardProps) {
   const statusInfo = statusMap[status];
 
   return (
     <motion.div
-      className="bg-surface2 border border-border rounded-card overflow-hidden cursor-pointer tap-active"
+      className="bg-surface border border-border rounded-xl overflow-hidden cursor-pointer tap-active"
       whileTap={{ scale: 0.99 }}
-      whileHover={{ borderColor: "rgba(100, 180, 255, 0.28)" }}
     >
       {/* Header */}
       <div className="p-4 flex items-center gap-3">
         <span className="text-[28px]">{emoji}</span>
         <div className="flex-1">
-          <div className="font-heading text-[17px] font-bold">{name}</div>
+          <div className="font-heading text-[17px] font-bold lowercase">{name}</div>
           <div className="text-[11px] text-text-muted mt-0.5">
             {slot} · {date}
           </div>
@@ -77,15 +84,15 @@ export default function StockCard({
       <div className="px-4 py-3 flex justify-between">
         <div>
           <div className="text-[9px] text-text-faint font-mono tracking-widest uppercase mb-0.5">
-            Stok
+            stok
           </div>
-          <div className="font-heading text-[15px] font-bold text-cyan">
+          <div className="font-heading text-[15px] font-bold text-teal">
             {stockVolume}
           </div>
         </div>
         <div>
           <div className="text-[9px] text-text-faint font-mono tracking-widest uppercase mb-0.5">
-            Kadar Air
+            kadar air
           </div>
           <div
             className={`font-heading text-[15px] font-bold text-${moistureColorMap[moistureStatus]}`}
@@ -95,7 +102,7 @@ export default function StockCard({
         </div>
         <div>
           <div className="text-[9px] text-text-faint font-mono tracking-widest uppercase mb-0.5">
-            Nilai
+            nilai
           </div>
           <div className="font-heading text-[15px] font-bold text-amber">
             {value}
