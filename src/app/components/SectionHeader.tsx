@@ -26,12 +26,12 @@ export default function SectionHeader({
   };
 
   return (
-    <div className="px-5 py-5 flex items-center justify-between">
-      <div>
-        <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-text-muted mb-1">
+    <div className="px-4 py-4 flex items-start justify-between safe-x">
+      <div className="flex-1 pr-3">
+        <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-muted mb-1">
           {eyebrow}
         </div>
-        <div className="font-heading text-2xl font-bold leading-tight lowercase">
+        <div className="font-heading text-xl font-bold leading-tight lowercase">
           {title}
           {highlight && <span className="text-flare"> {highlight}</span>}
         </div>
@@ -39,8 +39,8 @@ export default function SectionHeader({
       {actionLabel && (
         <motion.button
           onClick={onAction}
-          className={`px-4 py-2 border rounded-lg text-[11px] font-bold tracking-wider ${actionStyles[actionVariant]}`}
-          whileTap={{ scale: 0.97 }}
+          className={`px-3 py-2 border rounded-lg text-[10px] font-bold tracking-wide whitespace-nowrap min-h-[36px] tap-active ${actionStyles[actionVariant]}`}
+          whileTap={{ scale: 0.95 }}
         >
           {actionLabel}
         </motion.button>

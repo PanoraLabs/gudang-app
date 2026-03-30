@@ -35,19 +35,19 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       <div className="px-5 pt-4 pb-5">
         <div className="flex justify-between items-start">
           <div>
-            <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-flare mb-1">
-              koperasi unit desa
+            <div className="font-mono text-[9px] tracking-[0.15em] uppercase text-flare mb-1.5">
+              KOPERASI UNIT DESA
             </div>
-            <div className="font-heading text-xl font-bold leading-tight lowercase">
-              kud sleman
+            <div className="font-heading text-xl text-text">
+              KUD SLEMAN
               <br />
-              sejahtera
+              SEJAHTERA
             </div>
-            <div className="text-[11px] text-text-muted mt-0.5">
-              kab. sleman, diy · kapasitas 500 ton
+            <div className="font-sans text-[11px] text-text-muted mt-1">
+              Kab. Sleman, DIY · Kapasitas 500 Ton
             </div>
           </div>
-          <div className="w-11 h-11 bg-flare flex items-center justify-center font-heading text-lg font-bold text-white">
+          <div className="w-11 h-11 bg-flare flex items-center justify-center font-heading text-lg text-white">
             KS
           </div>
         </div>
@@ -60,16 +60,16 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       >
         <AlertTriangle size={18} className="text-warning flex-shrink-0" />
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-bold text-warning">2 komoditas hampir habis</div>
-          <div className="text-[11px] text-text-muted">stok bawang merah &lt; 5% kapasitas</div>
+          <div className="font-sans font-semibold text-xs text-warning">2 Komoditas Hampir Habis</div>
+          <div className="font-sans text-[11px] text-text-muted">Stok Bawang Merah &lt; 5% Kapasitas</div>
         </div>
-        <div className="text-text-muted">›</div>
+        <div className="text-text-muted text-lg">›</div>
       </motion.div>
 
       {/* KPI Grid */}
       <div className="px-5 mb-4">
-        <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-faint mb-2.5">
-          ringkasan operasional
+        <div className="font-mono text-[9px] tracking-[0.15em] uppercase text-text-faint mb-2.5">
+          RINGKASAN OPERASIONAL
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <KPICard
@@ -119,12 +119,12 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       >
         <div className="flex justify-between items-end mb-3">
           <div>
-            <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-faint mb-0.5">
-              utilisasi gudang
+            <div className="font-mono text-[9px] tracking-[0.15em] uppercase text-text-faint mb-0.5">
+              UTILISASI GUDANG
             </div>
-            <div className="text-[13px] font-semibold lowercase">kapasitas terpakai</div>
+            <div className="font-sans text-[13px] font-semibold">Kapasitas Terpakai</div>
           </div>
-          <div className="font-heading text-[28px] font-bold text-flare">68.6%</div>
+          <div className="font-heading text-[28px] text-flare">68.6%</div>
         </div>
         <div className="h-2 bg-surface2 rounded-full overflow-hidden mb-3">
           <motion.div
@@ -136,24 +136,24 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div className="text-center">
-            <div className="font-heading text-base font-bold text-text">342.8T</div>
-            <div className="text-[10px] text-text-muted mt-0.5">terisi</div>
+            <div className="font-heading text-base text-text">342.8T</div>
+            <div className="font-sans text-[10px] text-text-muted mt-0.5">Terisi</div>
           </div>
           <div className="text-center">
-            <div className="font-heading text-base font-bold text-warning">157.2T</div>
-            <div className="text-[10px] text-text-muted mt-0.5">kosong</div>
+            <div className="font-heading text-base text-warning">157.2T</div>
+            <div className="font-sans text-[10px] text-text-muted mt-0.5">Kosong</div>
           </div>
           <div className="text-center">
-            <div className="font-heading text-base font-bold text-text">500T</div>
-            <div className="text-[10px] text-text-muted mt-0.5">total</div>
+            <div className="font-heading text-base text-text">500T</div>
+            <div className="font-sans text-[10px] text-text-muted mt-0.5">Total</div>
           </div>
         </div>
       </motion.div>
 
       {/* Recent Activity */}
       <div className="px-5">
-        <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-faint mb-2.5">
-          aktivitas terbaru
+        <div className="font-mono text-[9px] tracking-[0.15em] uppercase text-text-faint mb-2.5">
+          AKTIVITAS TERBARU
         </div>
         <div className="flex flex-col gap-2">
           <ActivityRow

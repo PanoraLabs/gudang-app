@@ -35,17 +35,17 @@ export default function KPICard({
   return (
     <motion.div
       onClick={onClick}
-      className="bg-surface border border-border rounded-xl p-4 cursor-pointer tap-active"
-      whileTap={{ scale: 0.98 }}
+      className="bg-surface/80 backdrop-blur-sm border border-border/70 rounded-xl p-3.5 cursor-pointer tap-active touch-target flex flex-col justify-center"
+      whileTap={{ scale: 0.97 }}
     >
-      <div className="text-xl mb-2">
-        <Icon size={24} className={colorClasses[valueColor]} />
+      <div className="mb-1.5">
+        <Icon size={20} className={colorClasses[valueColor]} strokeWidth={1.8} />
       </div>
-      <div className={`font-heading text-[26px] font-bold leading-none mb-0.5 ${colorClasses[valueColor]}`}>
+      <div className={`font-heading text-[22px] font-bold leading-tight mb-0.5 ${colorClasses[valueColor]}`}>
         {value}
       </div>
-      <div className="text-[11px] text-text-muted lowercase">{label}</div>
-      <div className={`text-[10px] mt-0.5 ${colorClasses[subtextColor]}`}>
+      <div className="text-[10px] text-text-muted lowercase leading-tight">{label}</div>
+      <div className={`text-[9px] mt-1 leading-tight ${colorClasses[subtextColor]}`}>
         {subtext}
       </div>
     </motion.div>

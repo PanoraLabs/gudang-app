@@ -52,7 +52,7 @@ export default function StatusBadge({ type, children }: StatusBadgeProps) {
 
   return (
     <motion.span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[9px] tracking-widest uppercase font-medium border ${style.bg} ${style.color} ${style.border}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-full font-mono text-[8px] tracking-wide uppercase font-medium border whitespace-nowrap ${style.bg} ${style.color} ${style.border}`}
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.2 }}
